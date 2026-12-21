@@ -22,7 +22,7 @@ body { text-align: center; }
 </main>
 <script>
   async function getPebbles() {
-    const response = await fetch('https://stegriff.co.uk/pebbles/data.json');
+    const response = await fetch('https://pebbles-api.sign.me.uk/data.json');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const pebbles = await response.json();
     console.log(pebbles);
