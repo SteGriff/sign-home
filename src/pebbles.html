@@ -1,0 +1,46 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>SIGN</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html { font-family: sans-serif; }
+body { text-align: center; }
+.big { font-size: 5rem; }
+.ma0 { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+	<h1>Pebbles</h1>
+  <table class="f6 w-100 mw8 center" cellspacing="0">
+    <tbody class="js-pebbles lh-copy">          
+
+    </tbody>
+    </table>
+</main>
+<script>
+  const response = await fetch('https://stegriff.co.uk/pebbles/data.json');
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const pebbles = await response.json();
+  console.log(pebbles);
+  const parent = document.getElementsByClassName('js-pebbles')[0];
+  for(const pebble of pebbles)
+  {
+    const html = `<tr>
+      <th class="pv2 pr2 bb b--black-20">
+        <a href="${pebble.url}">${pebble.name}</a>
+      </th>
+      <td class="w4 pv2 pr2 bb b--black-20">
+        ${pebble.updatedAt}
+      </td>
+      <td class="pv2 pr2 bb b--black-20">
+        ${pebble.description} (fate: ${pebble.fate})
+      </td>
+    </tr>`;
+    parent.insertAdjacentHTML("beforeend", html);
+  }
+</script>
+</body>
+</html>
