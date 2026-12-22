@@ -9,16 +9,18 @@ html { font-family: sans-serif; }
 body { text-align: center; }
 .big { font-size: 5rem; }
 .ma0 { margin: 0; }
+td,th{ text-align: justify; padding: 0.2rem 0.7rem;}
+tr:nth-child(2n+1) * { background: #eee; }
 </style>
 </head>
 <body>
 <main>
 	<h1>Pebbles</h1>
-  <table class="f6 w-100 mw8 center" cellspacing="0">
-    <tbody class="js-pebbles lh-copy">          
+  <table cellspacing="0">
+    <tbody class="js-pebbles">          
 
     </tbody>
-    </table>
+  </table>
 </main>
 <script>
   async function getPebbles() {
@@ -27,21 +29,28 @@ body { text-align: center; }
     const pebbles = await response.json();
     if (!pebbles) return;
     
-    const filteredPebbles = pebbles.filter(p => p.url && p.url.indexOf("sign.me.uk") > 0);
-    const fateIcon = fate => fate === "new" ? "🆕" : "🎏";
     const parent = document.getElementsByClassName('js-pebbles')[0];
+    const filteredPebbles = pebbles.filter(p => p.url && p.url.indexOf("sign.me.uk") > 0);
+    filteredPebbles.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
     console.log(filteredPebbles);
+    
+    const fateIcon = fate => fate === "new" ? "🆕" : "🎏";
+    const enMonths = new Intl.DateTimeFormat('en', { month: 'short' });
+    const formatTime = function(updated){
+      const udo = new Date(updated);
+      return `${enMonths.format(udo)} ${udo.getFullYear()}`
+    }
     
     for (const pebble of filteredPebbles) {
       const html = `<tr>
-        <th class="pv2 pr2 bb b--black-20">
+        <th>
           <a href="${pebble.url}">${pebble.name}</a>
         </th>
-        <td class="w4 pv2 pr2 bb b--black-20">
-          ${pebble.updatedAt}
+        <td>
+          ${fateIcon(pebble.fate)} ${formatTime(pebble.updatedAt)}
         </td>
-        <td class="pv2 pr2 bb b--black-20">
-          ${fateIcon(pebble.fate)} ${pebble.description}
+        <td>
+          ${pebble.description}
         </td>
       </tr>`;
       parent.insertAdjacentHTML("beforeend", html);

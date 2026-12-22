@@ -22,12 +22,50 @@ body { text-align: center; }
   <p class="big ma0">𓀬</p>
   <h2>What is this really</h2>
   <p>This is a domain for the VPS of <a href="https://stegriff.co.uk">SteGriff</a>, where I can do some fullstack experiments.</p>
-  <p>For a listing, please see <a href="https://stegriff.co.uk/pebbles/">stegriff.co.uk/pebbles</a></p>
+  <h2>Listing</h2>
+  <table cellspacing="0">
+    <tbody class="js-pebbles">          
+    </tbody>
+  </table>
+  <p>For more things, please see <a href="https://stegriff.co.uk/pebbles/">stegriff.co.uk/pebbles</a></p>
   <p class="big ma0">𓅸</p>
   <p>Thank you</p>
 </main>
 <script>
-
+  async function getPebbles() {
+    const response = await fetch('https://pebbles-api.sign.me.uk/data.json');
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const pebbles = await response.json();
+    if (!pebbles) return;
+    
+    const parent = document.getElementsByClassName('js-pebbles')[0];
+    const filteredPebbles = pebbles.filter(p => p.url && p.url.indexOf("sign.me.uk") > 0);
+    filteredPebbles.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+    console.log("🥌", filteredPebbles);
+    
+    const fateIcon = fate => fate === "new" ? "🆕" : "🎏";
+    const enMonths = new Intl.DateTimeFormat('en', { month: 'short' });
+    const formatTime = function(updated){
+      const udo = new Date(updated);
+      return `${enMonths.format(udo)} ${udo.getFullYear()}`
+    }
+    
+    for (const pebble of filteredPebbles) {
+      const html = `<tr>
+        <th>
+          <a href="${pebble.url}">${pebble.name}</a>
+        </th>
+        <td>
+          ${fateIcon(pebble.fate)} ${formatTime(pebble.updatedAt)}
+        </td>
+        <td>
+          ${pebble.description}
+        </td>
+      </tr>`;
+      parent.insertAdjacentHTML("beforeend", html);
+    }
+  }
+  getPebbles();
 </script>
 </body>
 </html>
