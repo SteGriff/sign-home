@@ -27,7 +27,7 @@ body { text-align: center; }
     const pebbles = await response.json();
     if (!pebbles) return;
     
-    const filteredPebbles = pebbles.filter(p => p.url && p.url.indexOf("sign.me.uk" > 0));
+    const filteredPebbles = pebbles.filter(p => p.url && p.url.indexOf("sign.me.uk") > 0);
 
     const parent = document.getElementsByClassName('js-pebbles')[0];
     for (const pebble of filteredPebbles) {
