@@ -28,8 +28,10 @@ body { text-align: center; }
     if (!pebbles) return;
     
     const filteredPebbles = pebbles.filter(p => p.url && p.url.indexOf("sign.me.uk") > 0);
-
+    const fateIcon = fate => fate === "new" ? "🆕" : "🎏";
     const parent = document.getElementsByClassName('js-pebbles')[0];
+    console.log(filteredPebbles);
+    
     for (const pebble of filteredPebbles) {
       const html = `<tr>
         <th class="pv2 pr2 bb b--black-20">
@@ -39,7 +41,7 @@ body { text-align: center; }
           ${pebble.updatedAt}
         </td>
         <td class="pv2 pr2 bb b--black-20">
-          ${pebble.description} (fate: ${pebble.fate})
+          ${fateIcon(pebble.fate)} ${pebble.description}
         </td>
       </tr>`;
       parent.insertAdjacentHTML("beforeend", html);
